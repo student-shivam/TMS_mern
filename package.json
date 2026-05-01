@@ -1,0 +1,14 @@
+{
+  "name": "placement",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Placement project (Render-friendly root scripts)",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "npm ci --prefix backend",
+    "start": "npm --prefix backend start",
+    "dev": "npm --prefix backend run dev"
+  }
+}
