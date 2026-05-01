@@ -62,3 +62,27 @@ Backend deploy config is in `render.yaml` (repo root).
 3. Deploy
 4. Health check: `https://<your-render-url>/health`
 
+## Deploy (Railway) - Backend (Recommended)
+
+This repo includes `railway.json` at the repo root so Railway can deploy the backend using the root scripts.
+
+1. Railway -> New Project -> Deploy from GitHub repo
+2. Service (repo root) will run:
+   - Build: `npm run build` (installs backend deps via `npm ci --prefix backend`)
+   - Start: `npm start` (runs `backend/src/server.js`)
+3. In Railway -> Variables, add:
+   - `MONGODB_URI`
+   - `JWT_SECRET`
+   - `ADMIN_SIGNUP_CODE`
+   - `JWT_EXPIRES_IN` (optional)
+   - `BCRYPT_SALT_ROUNDS` (optional)
+4. Deploy, then open: `https://<your-railway-backend-url>/health`
+
+### Frontend on Railway (Optional, separate service)
+
+Frontend can be deployed as a separate Railway service from the `frontend/` folder.
+
+1. Railway -> New Service -> Deploy from GitHub repo
+2. Set Root Directory to `frontend`
+3. Add variable: `VITE_API_URL=https://<your-railway-backend-url>`
+4. Deploy

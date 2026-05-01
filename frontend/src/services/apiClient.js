@@ -1,8 +1,20 @@
 import axios from "axios";
 import { clearAuth, loadAuth } from "./storage";
 
+function trimTrailingSlashes(value) {
+  return String(value || "").replace(/\/+$/, "");
+}
+
+const explicitApiBase = import.meta.env.VITE_API_BASE_URL;
+const apiRoot = import.meta.env.VITE_API_URL;
+const resolvedBaseURL = explicitApiBase
+  ? trimTrailingSlashes(explicitApiBase)
+  : apiRoot
+    ? `${trimTrailingSlashes(apiRoot)}/api`
+    : "http://localhost:5000/api";
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api",
+  baseURL: resolvedBaseURL,
   timeout: 20000
 });
 
@@ -26,4 +38,3 @@ api.interceptors.response.use(
 );
 
 export default api;
-
