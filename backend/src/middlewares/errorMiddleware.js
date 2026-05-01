@@ -3,6 +3,16 @@ const mongoose = require("mongoose");
 const ApiError = require("../utils/ApiError");
 
 function notFound(req, res, next) {
+  // Some hosting setups / misconfigured reverse proxies may hit `/` even when the app is intended
+  // to be used via `/api`. Make `/` a safe informational endpoint instead of a hard 404.
+  if (req.method === "GET" && (req.originalUrl === "/" || req.path === "/")) {
+    return res.status(200).json({
+      success: true,
+      message: "Team Task Management API is running 🚀",
+      health: "/health",
+      apiBase: "/api"
+    });
+  }
   next(new ApiError(404, `Route not found: ${req.method} ${req.originalUrl}`));
 }
 
