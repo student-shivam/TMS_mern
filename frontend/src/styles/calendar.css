@@ -1,0 +1,146 @@
+.calendar-card {
+  background: var(--bg-card);
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 30px;
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(to right, var(--bg-subtle), transparent);
+}
+
+.calendar-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.calendar-nav {
+  display: flex;
+  gap: 12px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: var(--border-color);
+  gap: 1px;
+}
+
+.calendar-day-label {
+  padding: 14px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+}
+
+.calendar-cell {
+  min-height: 120px;
+  padding: 12px;
+  background: var(--bg-card);
+  position: relative;
+  transition: background 0.2s;
+}
+
+.calendar-cell:hover {
+  background: var(--bg-subtle);
+}
+
+.calendar-cell--today {
+  background: rgba(59, 130, 246, 0.03);
+}
+
+.calendar-cell--other {
+  background: var(--bg-subtle);
+  opacity: 0.4;
+}
+
+.calendar-date-num {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  transition: all 0.2s;
+}
+
+.calendar-cell--today .calendar-date-num {
+  background: var(--primary);
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.calendar-events {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.calendar-task-tag {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calendar-task-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+
+.calendar-task-tag:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-color: var(--primary);
+}
+
+.calendar-task-tag--overdue {
+  border-color: rgba(244, 63, 94, 0.3);
+  color: #e11d48;
+  background: rgba(244, 63, 94, 0.05);
+}
+
+.calendar-task-tag--overdue::before {
+  background: #f43f5e;
+}
+
+.calendar-task-tag--completed {
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #059669;
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.calendar-task-tag--completed::before {
+  background: #10b981;
+}
+
